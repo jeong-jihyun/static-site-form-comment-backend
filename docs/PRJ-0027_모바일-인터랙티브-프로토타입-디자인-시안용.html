@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b4d"><title>폼·댓글 백엔드 | Mobile Concept</title>
+<style>
+:root{--navy:#172b4d;--teal:#147d83;--bg:#f4f7fa;--ink:#263445;--muted:#718096;--line:#e3eaf0;--white:#fff;--amber:#b7791f;--red:#c44545;--green:#16836b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:0 auto;min-height:100svh;background:var(--bg);padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.top{background:var(--navy);color:white;padding:18px 22px 24px;border-radius:0 0 26px 26px}.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:.12em;font-weight:800;opacity:.9}.live{font-size:11px;background:#ffffff1c;padding:7px 10px;border-radius:20px}.hero{margin-top:26px}.eyebrow{font-size:11px;letter-spacing:.12em;color:#a9d7d7;font-weight:700}.hero h1{font-size:27px;line-height:1.25;margin:9px 0 7px;letter-spacing:-.04em}.hero p{margin:0;color:#c6d1df;font-size:13px;line-height:1.6}
+main{padding:20px 18px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:8px 2px 13px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.03em}.sub{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.metric,.card{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 7px 22px #172b4d08}.metric .k{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:8px;letter-spacing:-.04em}.metric small{font-size:11px;color:var(--teal)}.card{margin-bottom:12px}.card h3{font-size:15px;margin:0 0 7px}.card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.action{display:flex;align-items:center;justify-content:space-between;margin-top:15px;color:var(--teal);font-size:12px;font-weight:700}.pill{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#fff3d9;color:var(--amber)}.pill.ok{background:#e4f5f0;color:var(--green)}.pill.no{background:#fdecec;color:var(--red)}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}input,textarea{width:100%;border:1px solid var(--line);background:#fbfcfd;border-radius:13px;padding:14px;color:var(--ink);outline:none;font-size:14px}input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #147d8315}textarea{min-height:112px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}.btn{border:0;border-radius:14px;padding:14px 16px;font-weight:750;font-size:13px;min-height:48px}.primary{background:var(--teal);color:white}.secondary{background:#eef3f6;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}.full{width:100%;margin-top:17px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.comment{padding:14px 0;border-bottom:1px solid var(--line)}.comment:last-child{border:0}.comment b{font-size:13px}.comment p{font-size:13px;line-height:1.55;margin:7px 0}.comment small{color:var(--muted);font-size:11px}.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#edf6f6;border-radius:14px;padding:12px 13px;color:#28676a;font-size:11px;line-height:1.55;margin:12px 0}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:transparent;color:#8a98a8;font-size:10px;font-weight:700;padding:5px 0}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--teal)}.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--navy);color:white;border-radius:12px;padding:12px 16px;font-size:12px;transition:.2s;z-index:10;width:max-content;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.smallbtn{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:white;font-size:11px;font-weight:700;color:var(--navy)}.hidden{display:none!important}.page{animation:fade .18s ease}@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}@media(min-width:700px){body{padding:22px 0}.app{border-radius:28px;overflow:hidden;min-height:850px;box-shadow:0 20px 70px #172b4d20}.nav{bottom:22px;border-radius:0 0 28px 28px;width:min(520px,calc(100% - 44px))}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app">
+<header class="top"><div class="topline"><div class="brand">FORM / COMMENT API</div><div class="live">● DEMO MODE</div></div><div class="hero"><div class="eyebrow">STATIC SITE TOOLKIT</div><h1>문의와 댓글을<br>한 곳에서 관리하세요.</h1><p>정적 사이트에 연결하는 가벼운 폼·댓글 백엔드<br>모바일 운영 컨셉 프로토타입</p></div></header>
+<main id="screen"></main>
+<nav class="nav">
+<button data-tab="home" class="active"><span>⌂</span>홈</button><button data-tab="form"><span>＋</span>문의</button><button data-tab="comments"><span>◌</span>댓글</button><button data-tab="admin"><span>▤</span>관리</button>
+</nav><div id="toast" class="toast"></div></div>
+<script>
+const $=s=>document.querySelector(s), screen=$('#screen');
+let tab='home', admin=false, submissions=[], comments=[
+{id:1,name:'민서',text:'정적 블로그에 잘 연결했습니다.',page:'/posts/start',status:'approved',ts:'방금 전'},
+{id:2,name:'지훈',text:'모바일에서도 댓글이 편리하네요.',page:'/posts/start',status:'pending',ts:'2분 전'},
+{id:3,name:'운영자',text:'승인 후 공개되는 흐름을 확인해 주세요.',page:'/posts/guide',status:'pending',ts:'10분 전'}];
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function go(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+function shell(title,sub,body){return `<div class="page"><div class="section-head"><div><h2>${title}</h2><div class="sub">${sub}</div></div></div>${body}</div>`}
+function render(){
+ if(tab==='home') screen.innerHTML=shell('운영 개요','정적 사이트 연결 현황',`
+ <div class="grid"><div class="metric"><div class="k">문의 접수</div><strong>${submissions.length+12}</strong><small>최근 제출 포함</small></div><div class="metric"><div class="k">승인 대기 댓글</div><strong>${comments.filter(c=>c.status==='pending').length}</strong><small>검토가 필요해요</small></div></div>
+ <div class="section-head" style="margin-top:24px"><h2>빠른 작업</h2><span class="sub">QUICK ACCESS</span></div>
+ <div class="card" onclick="go('form')"><h3>새 문의 접수</h3><p>이름, 이메일, 문의 내용을 입력하고 제출합니다.</p><div class="action">문의 폼 열기 <b>→</b></div></div>
+ <div class="card" onclick="go('comments')"><h3>댓글 확인</h3><p>페이지별 공개 댓글과 승인 대기 상태를 확인합니다.</p><div class="action">댓글 관리하기 <b>→</b></div></div>
+ <div class="card"><h3>연결 상태</h3><p>프로젝트 API의 주요 경로와 정책을 확인하세요.</p><div class="action"><span class="pill ok">설계 기준 확인</span><span>PRJ-0027</span></div></div>
+ <div class="notice">이 화면은 브라우저 내부 데모 데이터로 동작합니다. 실제 API 서버 연결 또는 운영 데이터 조회 상태가 아닙니다.</div>`);
+ if(tab==='form') screen.innerHTML=shell('문의 남기기','CONTACT FORM · 데모 입력',`
+ <div class="card"><h3>무엇을 도와드릴까요?</h3><p>문의 내용을 남겨주시면 담당자가 확인합니다.</p>
+ <form id="contact"><label>이름 *</label><input name="name" maxlength="50" placeholder="이름을 입력하세요" required>
+ <label>이메일 *</label><input name="email" type="email" maxlength="100" placeholder="name@example.com" required>
+ <label>문의 내용 *</label><textarea name="message" maxlength="2000" placeholder="문의 내용을 입력하세요" required></textarea><div class="hint">최대 2,000자 · 필수 항목을 입력해 주세요.</div>
+ <button class="btn primary full">문의 제출하기</button></form></div>
+ <div class="notice">실서비스에서는 POST /f/{site}/{form}으로 전송합니다. 이 시안은 입력 검증과 제출 완료 상태만 로컬에서 시뮬레이션합니다.</div>`);
+ if(tab==='comments') screen.innerHTML=shell('페이지 댓글','APPROVAL-BASED COMMENTS',`
+ <div class="card"><div class="admin-top"><div><h3>게시글 댓글</h3><div class="sub">/posts/start</div></div><span class="pill ok">${comments.filter(c=>c.status==='approved').length} 공개</span></div>
+ <div id="commentList">${comments.filter(c=>c.status==='approved').map(c=>`<div class="comment"><b>${esc(c.name)}</b><small> · ${c.ts}</small><p>${esc(c.text)}</p></div>`).join('')||'<div class="empty">아직 공개된 댓글이 없습니다.</div>'}</div></div>
+ <div class="card"><h3>댓글 작성</h3><form id="commentForm"><label>이름 *</label><input name="name" maxlength="50" required placeholder="표시할 이름"><label>댓글 내용 *</label><textarea name="text" maxlength="1000" required placeholder="댓글을 입력하세요"></textarea><button class="btn primary full">댓글 등록</button></form><div class="hint">등록된 댓글은 관리자 승인 후 공개됩니다.</div></div>
+ <div class="notice">실서비스 경로: POST /c/{site}, GET /c/{site}?page=/posts/start. 공개 목록은 approved 상태 댓글만 반환합니다.</div>`);
+ if(tab==='admin') renderAdmin();
+ bindForms();
+}
+function renderAdmin(){
+ const pending=comments.filter(c=>c.status==='pending');
+ screen.innerHTML=shell('관리 센터','MODERATION & SUBMISSIONS',`
+ <div class="card"><div class="admin-top"><div><h3>운영자 인증</h3><div class="sub">관리자 토큰은 서버에서 검증됩니다.</div></div><span class="pill ${admin?'ok':''}">${admin?'데모 인증됨':'인증 필요'}</span></div>
+ <label>관리자 토큰 (시안용)</label><input id="token" type="password" placeholder="실제 토큰을 입력하지 마세요" ${admin?'disabled':''}>
+ <button id="login" class="btn ${admin?'secondary':'primary'} full">${admin?'데모 로그아웃':'데모 인증'}</button>
+ <div class="hint">프로토타입에서는 임의 입력으로 데모 인증 상태만 전환합니다. 실제 토큰 인증은 수행하지 않습니다.</div></div>
+ ${admin?`<div class="card"><div class="admin-top"><h3>승인 대기 댓글</h3><span class="pill">${pending.length} 대기</span></div>
+ ${pending.length?pending.map(c=>`<div class="comment"><b>${esc(c.name)}</b><small> · ${c.page}</small><p>${esc(c.text)}</p><div class="row"><button class="btn primary" onclick="moderate(${c.id},'approved')">승인</button><button class="btn danger" onclick="moderate(${c.id},'rejected')">거절</button></div></div>`).join(''):'<div class="empty">대기 중인 댓글이 없습니다.</div>'}</div>
+ <div class="card"><h3>문의 데이터 내보내기</h3><p>저장된 데모 문의 내역을 CSV로 다운로드합니다.</p><button id="csv" class="btn secondary full">CSV 다운로드</button></div>`:
+ `<div class="card"><h3>관리자 기능</h3><p>인증 후 댓글 승인·거절과 문의 데이터 내보내기를 사용할 수 있습니다.</p><div class="action">대기 댓글 <b>${pending.length}</b></div><div class="action">문의 제출 <b>${submissions.length}</b></div></div>`}
+ <div class="notice">실제 API: GET /admin/pending · POST /admin/approve/{id} · POST /admin/reject/{id} · GET /admin/export/{site}/{form}</div>`);
+ $('#login').onclick=()=>{admin=!admin;toast(admin?'데모 관리자 화면을 열었습니다.':'데모 로그아웃했습니다.');renderAdmin()};
+ let csv=$('#csv');if(csv)csv.onclick=downloadCsv;
+}
+function moderate(id,status){comments=comments.map(c=>c.id===id?{...c,status}:c);toast(status==='approved'?'댓글을 승인했습니다.':'댓글을 거절했습니다.');renderAdmin()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bindForms(){
+ let f=$('#contact');if(f)f.onsubmit=e=>{e.preventDefault();let x=Object.fromEntries(new FormData(f));if(x.name.length>50||x.email.length>100||x.message.length>2000)return toast('입력 길이를 확인해 주세요.');submissions.push({...x,ts:new Date().toISOString()});f.reset();toast('데모 문의가 접수되었습니다.');};
+ let c=$('#commentForm');if(c)c.onsubmit=e=>{e.preventDefault();let x=Object.fromEntries(new FormData(c));comments.push({id:Date.now(),name:x.name,text:x.text,page:'/posts/start',status:'pending',ts:'방금 전'});c.reset();toast('댓글이 승인 대기 상태로 등록되었습니다.');render();};
+}
+function downloadCsv(){let rows=[['name','email','message','created_at'],...submissions.map(s=>[s.name,s.email,s.message,s.ts])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='demo-submissions.csv';a.click();URL.revokeObjectURL(a.href);toast('데모 CSV를 생성했습니다.')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));render();
+</script></body></html>
